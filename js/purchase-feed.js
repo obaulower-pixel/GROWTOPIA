@@ -1,6 +1,6 @@
 (function(G){
 const e=G.esc,mask=n=>e(String(n).slice(0,2))+'***';
-G.lbl=o=>o.kind==='ROBUX'?o.name:`${o.qty.toLocaleString('id-ID')} ${o.code}`;
+G.lbl=o=>o.kind==='ROBUX'?o.name:`${o.qty.toLocaleString('id-ID')} ${o.lab||o.code}`;
 const ago=t=>{const s=Math.max(0,(Date.now()-t)/1000);return s<60?'baru saja':s<3600?Math.floor(s/60)+' menit lalu':s<86400?Math.floor(s/3600)+' jam lalu':Math.floor(s/86400)+' hari lalu'};
 G.buys=n=>G.db.orders.filter(o=>o.st==='SUCCESS').sort((a,b)=>(b.ta||b.t)-(a.ta||a.t)).slice(0,n||8);
 G.feed=()=>`<section class="panel feed"><h2>${G.ic('bell')}Pembelian Terbaru</h2><div class="list">${G.buys(8).map(o=>`<div class="row fi">${G.ic('check')}<div><b>${mask(o.user)}</b> membeli <b>${e(G.lbl(o))}</b><small>${ago(o.ta||o.t)}</small></div></div>`).join('')||'<p class="mu">Belum ada pembelian yang disetujui.</p>'}</div><p class="mu note">Hanya pesanan yang sudah diverifikasi admin. Data diambil dari browser ini.</p></section>`;
